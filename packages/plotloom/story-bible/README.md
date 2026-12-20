@@ -19,7 +19,7 @@ Files that fail to parse are reported as problems; the rest of the project still
 
 ## Model tools (`@plotloom/story-bible/tools`)
 
-Mounted by the novel preset. Every tool resolves the project from the calling Session's working directory.
+Mounted by the novel, manga-comic, screenplay and audiobook presets. Every tool resolves the project from the calling Session's working directory.
 
 - `bible_get`: one entry in full, named by slug, name or alias.
 - `bible_search`: entries matched by name or alias; a passage returns every entry it mentions; an empty query lists all.

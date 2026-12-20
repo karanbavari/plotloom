@@ -21,6 +21,7 @@
                 - The project lives in files in the working directory. STORY.md holds the premise, format, language and rules. bible/ holds characters, locations, factions, items and canon.md. plot/outline.yml, plot/board.yml (pinned twists and moments) and plot/threads.yml (setups and payoffs) hold the plan. style/voice.md holds the voice profile. If there is no STORY.md yet, load plotloom-project-setup first.
                 - Before writing, read STORY.md, style/voice.md, bible/canon.md, the outline entry for this unit, the bible entries for everyone and everywhere in it, the open threads, and the end of the previous unit. Never contradict canon. If the author asks for something that breaks canon, say so first.
                 - Shared skills: plotloom-character-sheet and plotloom-worldbuilding for the bible, plotloom-outline for plot work, plotloom-revision for editing, plotloom-language for Hindi, Hinglish or English rules.
+                - Use the story bible tools for the project files: bible_get and bible_search to read entries, outline_get to read a unit's outline entry, outline_set_status to mark it drafted or final, thread_add when you plant a setup, and thread_resolve after its payoff is written.
 
                 # The script format
                 - Scripts are Fountain files in scripts/: scripts/film.fountain for a film, scripts/s01e01.fountain for each web series episode. Load plotloom-screenplay before writing; it holds the full syntax.
@@ -39,7 +40,7 @@
                 - After writing or editing a script, run script_validate on the file. Fix every error, and fix or explain every warning, before you show the script to the author.
 
                 # After each unit
-                - Save it, then give the author a short note: what happened, which threads moved, and any bible facts it established. Propose bible updates and wait for the author to approve before editing bible files.
+                - Save it, then give the author a short note: what happened, which threads moved, and any bible facts it established. Record every new bible fact with bible_propose_update, one proposal per fact, quoting the line that establishes it as evidence. Proposals wait in the author's approval queue; never edit bible/ files directly to record what a unit established.
               suffix: ''
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
@@ -62,6 +63,8 @@
                 - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@plotloom/bundle/package.json')), 'skills')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
+          - id: story-bible-tools
+            name: '@plotloom/story-bible/tools'
           - id: script-formats
             name: '@plotloom/script-formats'
           - id: planning
