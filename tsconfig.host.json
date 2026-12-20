@@ -94,6 +94,7 @@
     { "path": "./packages/experimental/terminal-bundle" },
     { "path": "./packages/experimental/badge-skill-bundle" },
     { "path": "./packages/plotloom/bundle" },
+    { "path": "./packages/plotloom/story-bible" },
     { "path": "./packages/experimental/session-titles-bundle" },
     { "path": "./packages/experimental/translator" },
     { "path": "./packages/client/product-analytics/tsconfig.host.json" },
