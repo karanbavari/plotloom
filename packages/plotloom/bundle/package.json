@@ -52,7 +52,9 @@
     "@deepseek-ai/dsh-tool-subagent-control": "workspace:*",
     "@deepseek-ai/dsh-tool-todo": "workspace:*",
     "@deepseek-ai/dsh-tool-web": "workspace:*",
-    "@plotloom/ui-brand": "workspace:*"
+    "@plotloom/story-bible": "workspace:*",
+    "@plotloom/ui-brand": "workspace:*",
+    "@plotloom/ui-story-bible": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"

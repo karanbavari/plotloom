@@ -1,0 +1,21 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    { "path": "../../../vendor/cordis" },
+    { "path": "../../util/brand" },
+    { "path": "../../util/error" },
+    { "path": "../../util/values" },
+    { "path": "../../core/session" },
+    { "path": "../../core/tools" },
+    { "path": "../../typert/protocol" },
+    { "path": "../../session/working-directory" },
+    { "path": "../../api/workspace-files/tsconfig.host.json" }
+  ]
+}

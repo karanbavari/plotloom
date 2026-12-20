@@ -100,3 +100,15 @@
 
 - id: ui-message-feedback
   disabled: true
+
+# Story Bible: the `storyBible` Remote over the project's bible/ and plot/ files, and the
+# browser page with the bible-update approval queue. The model tools are rows of each
+# writing preset (`@plotloom/story-bible/tools`).
+- insert:
+    - id: story-bible
+      name: '@plotloom/story-bible'
+
+    - id: ui-story-bible
+      name: '@plotloom/ui-story-bible'
+      config:
+        queuePollMs: 4000
