@@ -1,77 +1,39 @@
-# DeepSeek Harness
+# Plotloom
 
-English | [中文](README.zh.md)
+Plotloom is an AI writing studio for authors: novels and web serials, manga and comics, film and web-series screenplays, audiobook scripts, poetry and shayari, and articles, in **Hindi, English and Hinglish**.
 
-DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
+General AI chat tools rush a whole plot into one answer, forget what happened three chapters ago, and write prose that sounds like a machine. Plotloom works the way writers do:
 
-It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
-
-Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
-
-## Developer preview
-
-DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
-
-Review the [safety notice](SAFETY.md) before running the project.
+- **Story Bible:** character sheets (age, origin, background, personality, dress, mentality, voice), locations, factions, items and hard canon facts, stored as plain files in your project.
+- **Plot board:** pinned twists, turning points, the opening hook and the climax, an act → chapter → beat outline, and a foreshadowing ledger.
+- **One chapter at a time:** the writer reads the bible, canon, the outline beats and the end of the previous chapter before it writes, stays inside this chapter's beats, and grounds every scene in the senses.
+- **Revision:** an editor pass that quotes the text it judges and removes machine-sounding prose.
+- **Your own model:** add any OpenAI-, Anthropic- or Messages-compatible provider in Settings → Models (endpoint URL + API key).
 
 ## Run
 
-### Run from `npm`
-
-Install `Node.js`, then run:
+Needs Node 24.22.3 or newer and pnpm.
 
 ```sh
-npx @deepseek-ai/dsh web
-```
-
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
-
-### Run from source
-
-To run from a repository checkout:
-
-```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
 pnpm install
-pnpm run build
-pnpm dsh web
+pnpm run build:artifacts
+pnpm plotloom ~/Writing/my-novel
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
+The browser opens Plotloom at `http://127.0.0.1:4270`. Settings and sessions live in `~/.plotloom`.
 
-## Community and support
+## Project files
 
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Development
-
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
-
-`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
-
-For agents, follow [AGENTS.md](AGENTS.md).
-
-## Citation
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
+```
+STORY.md            premise, format, language, POV, tense, target length
+bible/              characters/, locations/, factions/, items/, canon.md
+plot/               outline.yml, board.yml (pinned ideas), threads.yml (foreshadowing)
+style/voice.md      voice profile and your own style rules
+manuscript/         ch-001.md, ch-002.md, ...
 ```
 
-## License
+## Attribution and license
 
-[MIT](LICENSE)
+Plotloom is based on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) by DeepSeek AI and the Cordis framework, used under the MIT license. Plotloom is an independent project and is not affiliated with or endorsed by DeepSeek. The upstream README is kept in [README.upstream.md](README.upstream.md).
 
-Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). Dependency licenses remain in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

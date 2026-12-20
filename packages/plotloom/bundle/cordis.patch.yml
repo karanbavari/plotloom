@@ -1,0 +1,42 @@
+# Plotloom profile layer, applied after @deepseek-ai/dsh-base and @deepseek-ai/dsh-web-app.
+# It turns the coding-first web composition into a writing studio: writing presets
+# become the default, coding presets and coding-only panels are switched off.
+
+# Writing presets replace the coding presets shipped by the web bundle.
+- id: preset-standard
+  disabled: true
+
+- id: preset-ptc
+  disabled: true
+
+- id: preset-cordis
+  disabled: true
+
+- id: preset-minimal
+  disabled: true
+
+# Coding-only panels.
+- id: ui-sidebar-terminal
+  disabled: true
+
+- id: ui-trajectory
+  disabled: true
+
+# DeepSeek web-chat import is specific to the upstream product.
+- id: deepseek-chat-import
+  disabled: true
+
+# Product telemetry stays off in Plotloom.
+- id: desktop-product-telemetry
+  disabled: true
+
+- id: product-analytics
+  disabled: true
+
+- id: agent-preset-registry
+  config:
+    default: novel
+
+# Upstream brand artwork (the home whale) is replaced by Plotloom branding.
+- id: ui-brand-official
+  disabled: true

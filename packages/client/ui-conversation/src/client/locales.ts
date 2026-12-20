@@ -502,7 +502,7 @@ export const en = {
   'settings.enter.description': 'What Enter and the Send button do while the agent is running; Cmd/Ctrl+Enter uses the other behavior',
   'settings.enter.queue': 'Queue',
   'settings.enter.steer': 'Steer',
-  'hero.headline': 'Into the Unknown',
+  'hero.headline': 'What are we writing today?',
   'hero.preview': 'Preview',
   'hero.chooseWorkspace': 'Choose workspace',
   'header.more': 'More actions',

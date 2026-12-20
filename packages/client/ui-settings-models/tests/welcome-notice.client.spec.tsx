@@ -109,8 +109,8 @@ function mount(
 describe('WelcomeNotice', () => {
   it('uses the exact owner copy in both GUI locales', () => {
     expect(WELCOME_NOTICE_COPY.en).toEqual({
-      title: 'Preview Notice',
-      body: 'DeepSeek Harness 0.2 is still in preview, and many areas need continued improvement and refinement. We welcome feedback and suggestions from all developers and users. The new desktop app now targets a broad range of users, while developer-related advanced features can be enabled in the settings. DeepSeek Harness’s product features and plugin APIs are expected to continue rapid iteration and evolution, and will gradually stabilize over time.\n\nWe look forward to exploring the limits of intelligence together with users and developers around the world, building on open-source, reusable, and composable infrastructure. We welcome everyone to bring their ideas to life with DeepSeek Harness and participate in the community to enrich the plugin ecosystem.',
+      title: 'Welcome to Plotloom',
+      body: 'Plotloom is a writing studio for novels, manga and comics, screenplays, audiobooks, poetry and articles, in Hindi, English and Hinglish. Each project keeps a story bible, a plot board and an outline as plain files in its folder, and the writer works one chapter at a time so the story keeps its pace and continuity.\n\nPlotloom works with the AI model of your choice. Open Settings → Models and add a provider with its API address and key. Plotloom is based on the open-source DeepSeek Harness and is an early preview, so expect rapid changes.',
       continueLabel: 'Continue',
     })
     expect(en.welcomeBody).toBe(WELCOME_NOTICE_COPY.en.body)
