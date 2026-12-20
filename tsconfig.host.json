@@ -96,6 +96,7 @@
     { "path": "./packages/plotloom/bundle" },
     { "path": "./packages/plotloom/story-bible" },
     { "path": "./packages/plotloom/prose-lint" },
+    { "path": "./packages/plotloom/script-formats" },
     { "path": "./packages/experimental/session-titles-bundle" },
     { "path": "./packages/experimental/translator" },
     { "path": "./packages/client/product-analytics/tsconfig.host.json" },

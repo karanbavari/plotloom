@@ -32,7 +32,12 @@
       "patch": [
         "./cordis.patch.yml",
         "./presets/novel.patch.yml",
-        "./presets/editor.patch.yml"
+        "./presets/editor.patch.yml",
+        "./presets/manga-comic.patch.yml",
+        "./presets/screenplay.patch.yml",
+        "./presets/audiobook.patch.yml",
+        "./presets/poetry.patch.yml",
+        "./presets/articles.patch.yml"
       ]
     }
   },
@@ -54,6 +59,7 @@
     "@deepseek-ai/dsh-tool-todo": "workspace:*",
     "@deepseek-ai/dsh-tool-web": "workspace:*",
     "@plotloom/prose-lint": "workspace:*",
+    "@plotloom/script-formats": "workspace:*",
     "@plotloom/story-bible": "workspace:*",
     "@plotloom/ui-brand": "workspace:*",
     "@plotloom/ui-story-bible": "workspace:*"

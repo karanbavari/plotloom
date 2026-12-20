@@ -103,6 +103,7 @@
       "@plotloom/ui-story-bible/types": ["./packages/plotloom/ui-story-bible/src/types.ts"],
       "@plotloom/ui-story-bible/client": ["./packages/plotloom/ui-story-bible/src/client/index.ts"],
       "@plotloom/prose-lint": ["./packages/plotloom/prose-lint/src/index.ts"],
+      "@plotloom/script-formats": ["./packages/plotloom/script-formats/src/index.ts"],
       "@deepseek-ai/dsh-experimental-session-titles-bundle": ["./packages/experimental/session-titles-bundle/src/index.ts"],
       "@deepseek-ai/dsh-client-product-analytics": ["./packages/client/product-analytics/src/index.ts"],
       "@deepseek-ai/dsh-client-product-analytics/types": ["./packages/client/product-analytics/src/events.ts"],

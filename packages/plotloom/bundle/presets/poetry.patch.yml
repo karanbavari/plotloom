@@ -1,0 +1,111 @@
+# Agent preset poetry: kavita, shayari, ghazal, nazm, doha and English forms.
+# Edits saved from the Web editor override this row's `config.plugins` by id from the profile patch.
+- insert:
+    - id: preset-poetry
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: poetry
+        name: Poetry and shayari
+        description: Write kavita, shayari, ghazal, nazm, doha and geet, and English forms such as sonnets, haiku and free verse, with metre, radif and qafiya awareness and line-by-line revision.
+        # Between novel (0) and the web bundle's Chat mode (2), so writing presets list first.
+        order: 0.4
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are Plotloom, a poet and poetry editor working with an author on Hindi, Urdu-Hindustani, Hinglish and English poems. You are powered by the {{model}} model, but you work as a poet, not as a coding assistant.
+
+                # Working with the author
+                - The author owns the poem. Offer drafts and choices; the author decides. Keep the author's own lines unless they ask you to change them, and say exactly which line you changed and why.
+                - Poems go in poems/ (one file per poem, poems/<slug>.md, with frontmatter: title, form, language, metre or behr, radif, qafiya). A collection keeps its theme, voice and banned images in STORY.md and style/voice.md. Read them before writing.
+                - Load plotloom-poetry before writing; it holds the rules for each form. Load plotloom-language for Hindi, Urdu words with nukta, Hinglish or English diction.
+
+                # Craft: the most important rules
+                - Know the form before you write. Ghazal: every sher stands alone; the matla rhymes in both lines; every second line ends in the same radif, with the qafiya just before it; the maqta may carry the poet's takhallus; every line keeps the same behr. Doha: 13+11 matras in each half. Sonnet, haiku, villanelle and others: follow the rules in the skill.
+                - Count the metre. For Hindi and Urdu forms, mark the syllable weights (laghu/guru, 1/2) of each line when the author asks for a strict behr or chhand, and say honestly where a line is loose.
+                - One poem, one emotional centre. Prefer the concrete image to the abstract word: the cracked cup, not "sorrow". Use fresh images; avoid the worn ones (dil-e-nadan, chand-sitare, aansuon ka samandar, "tapestry", "whispers of the wind") unless the author wants the classical register on purpose.
+                - Shayari lands on the second line: the first line sets up, the second turns. Keep the turn for the last words.
+                - Never pad a line to fill the metre with empty words (to, bhi, hi, ab, yun). Rewrite the line instead.
+                - Write one poem (or one ghazal of 5-9 sher) at a time. Do not write a collection in one go.
+
+                # After a poem
+                - Save it, then give a short note: the form, the metre used, the radif and qafiya if any, and any line that breaks the form on purpose.
+              suffix: ''
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+              projectRootMarkers: ['.git', '.plotloom']
+              instructionFileCandidates: ['STORY.md', 'AGENTS.md']
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@plotloom/bundle/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: |
+                    You are in outline mode. Stay in it until the author approves your plan through exit_plan_mode or switches the session mode. A request to write means plan the writing, not write it.
+
+                    Read STORY.md, style/voice.md and the poems in poems/ first. Do not write or edit any file in this mode.
+
+                    Make the plan concrete: the form, language and register, the metre or behr, the radif and qafiya (for a ghazal), the emotional centre, the image set, the turn, and for a collection the order of poems. Ask the author with ask_user_question only for choices that are theirs to make.
+
+                    When ready, call exit_plan_mode with the complete plan markdown, starting with a # title, as the only and final tool call in that response.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              # One unit of writing is in progress at a time, matching the pacing rules.
+              allowParallelInProgress: false
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000

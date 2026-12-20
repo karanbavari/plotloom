@@ -33,7 +33,8 @@ plot/outline.yml
 plot/board.yml
 plot/threads.yml
 style/voice.md
-manuscript/              chapters (novel); scripts/ for screenplays; comic/ for comics
+manuscript/              chapters (novel); scripts/ for screenplays; comic/ for comics;
+                         audio/ for audiobooks; poems/ for poetry; articles/ for articles
 .plotloom/summaries/
 ```
 
@@ -107,4 +108,4 @@ Narrative voice in a few lines, the author's own style rules in their words, and
 
 ## 3. Next step
 
-Offer the next step: build the main characters (plotloom-character-sheet), the world (plotloom-worldbuilding), or the outline (plotloom-outline).
+Offer the next step: build the main characters (plotloom-character-sheet), the world (plotloom-worldbuilding), or the outline (plotloom-outline). For a format other than prose, also load its craft skill: plotloom-comic-script, plotloom-screenplay, plotloom-audiobook, plotloom-poetry or plotloom-articles. Poems and articles need only STORY.md and style/voice.md; skip the bible and plot files unless the author wants them.

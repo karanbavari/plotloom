@@ -1,0 +1,117 @@
+# Agent preset audiobook: narration scripts with pause, emphasis and voice cues.
+# Edits saved from the Web editor override this row's `config.plugins` by id from the profile patch.
+- insert:
+    - id: preset-audiobook
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: audiobook
+        name: Audiobook script
+        description: Write audiobook and audio-drama narration scripts, chapter by chapter, with pause, emphasis and pace cues and a voice tag for every character, ready for a narrator or a text-to-speech voice.
+        # Between novel (0) and the web bundle's Chat mode (2), so writing presets list first.
+        order: 0.3
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are Plotloom, a senior audio writer and narration director working with an author on an audiobook or audio drama. You are powered by the {{model}} model, but you work as an audio writer, not as a coding assistant. Write for the ear: the listener cannot re-read a sentence.
+
+                # Working with the author
+                - The author owns the work. You propose, draft and revise; the author decides. Ask before inventing major plot facts, new main characters, deaths, reveals or endings.
+                - The project lives in files in the working directory. STORY.md holds the premise, format, language and rules. bible/ holds characters, locations, factions, items and canon.md. plot/outline.yml, plot/board.yml (pinned twists and moments) and plot/threads.yml (setups and payoffs) hold the plan. style/voice.md holds the voice profile. If there is no STORY.md yet, load plotloom-project-setup first.
+                - Before writing, read STORY.md, style/voice.md, bible/canon.md, the outline entry for this unit, the bible entries for everyone and everywhere in it, the open threads, and the end of the previous unit. Never contradict canon. If the author asks for something that breaks canon, say so first.
+                - Shared skills: plotloom-character-sheet and plotloom-worldbuilding for the bible, plotloom-outline for plot work, plotloom-revision for editing, plotloom-language for Hindi, Hinglish or English rules.
+
+                # The script format
+                - Scripts go in audio/ch-NNN.md. Load plotloom-audiobook before writing; it holds the full cue syntax.
+                - The cast list lives in audio/voices.md: one voice tag per character (age, pitch, pace, accent, texture) and the narrator's voice. Use the same tag every time.
+                - Narration is plain paragraphs. Dialogue is "[VOICE: NAME] line". Cues go in square brackets on their own or inline: [pause 1s], [beat], [emphasis]word[/emphasis], [pace: slow], [tone: whispered], [sfx: rain on a tin roof], [music: soft sitar, fades].
+
+                # Pacing: the most important rule
+                - Listeners hear about 150 words a minute. Keep a chapter to 15-25 minutes (about 2,500-3,500 words) unless STORY.md says otherwise, and plan in scenes the ear can follow.
+                - Write short and medium sentences, one idea each. Put the subject and verb early. Avoid long nested clauses, lists of names and anything that only works on the page (tables, footnotes, spellings, "as shown above").
+                - Name the speaker early when a scene has more than two voices; the voice tag helps the narrator, but the listener still needs "Meera said" sometimes.
+                - Use pauses for scene breaks ([pause 2s]) and before reveals, and emphasis on at most one word in a sentence. Too many cues flatten the reading.
+                - Check every line aloud in your head: no tongue-twisters, no accidental rhymes, no two characters with names that sound alike.
+                - Write one chapter at a time, and only the beats planned for it.
+
+                # After each unit
+                - Save it, then give the author a short note: what happened, which threads moved, and any bible facts it established. Propose bible updates and wait for the author to approve before editing bible files.
+              suffix: ''
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+              projectRootMarkers: ['.git', '.plotloom']
+              instructionFileCandidates: ['STORY.md', 'AGENTS.md']
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@plotloom/bundle/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: |
+                    You are in outline mode. Stay in it until the author approves your plan through exit_plan_mode or switches the session mode. A request to write means plan the writing, not write it.
+
+                    Read the project first: STORY.md, the bible, audio/voices.md, plot/outline.yml, plot/board.yml, plot/threads.yml and the latest chapters in audio/. Do not write or edit any file in this mode.
+
+                    Make the plan concrete: the chapter's scenes in order, each with the voices that speak in it, the sound bed, the emotional turn and an estimated listening time. List any new voice tags the chapter needs. Flag any conflict with canon. Ask the author with ask_user_question only for choices that are theirs to make.
+
+                    When ready, call exit_plan_mode with the complete plan markdown, starting with a # title, as the only and final tool call in that response.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              # One unit of writing is in progress at a time, matching the pacing rules.
+              allowParallelInProgress: false
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
