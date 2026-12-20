@@ -1,6 +1,6 @@
 ---
 name: plotloom-revision
-description: Use when editing, critiquing, polishing or revising a chapter or any piece of writing, when the author says the writing feels like AI, flat, rushed or boring, or before saving a new chapter. Includes the machine-prose checklist and a critique format that quotes the text.
+description: Use when editing, critiquing, polishing or revising a chapter or any piece of writing, when the author says the writing feels like AI, flat, rushed or boring, or after the prose_lint and editor steps of a new chapter. Includes the machine-prose checklist, how to read prose_lint findings, a critique format that quotes the text, and the targeted-revision steps.
 ---
 
 # Revise like an editor
@@ -21,6 +21,16 @@ Score each dimension 1-10 and quote the exact text behind every judgement. No qu
 
 Then list the five changes that would help most, in order.
 
+## Reading prose_lint
+
+`prose_lint` (path or text) returns a 0-100 score, a verdict and findings with line, quoted span, rule and severity. It is mechanical: it finds patterns, not meaning.
+
+- `error` (tier 1 `banned-phrase`): rewrite. These phrases are almost never the author's voice.
+- `warning` (`not-x-but-y`, `told-emotion`, tier 2 words, `em-dash-rate`, `sentence-burstiness`, `repeated-chapter-opener`): rewrite unless the passage is deliberate, such as a character's verbal habit in dialogue.
+- `info` (`filter-verb`, tier 3 cliches, `uniform-rhythm`, `stock-opener`, `em-dash-cluster`, `repeated-paragraph-opener`): look, and fix when several cluster in one passage.
+
+Verdicts: `clean` (85+), `light-edit` (70+), `needs-revision` (50+), `heavy-revision`. A clean score does not mean the chapter is good; the editor critique judges the rest.
+
 ## Machine-prose checklist
 
 Find and fix these. Rewrite only the flagged passages; keep everything that works.
@@ -35,6 +45,15 @@ Find and fix these. Rewrite only the flagged passages; keep everything that work
 - **Filter verbs:** "she saw", "he heard", "she noticed", "he felt" where the thing itself can be shown.
 - **Repetition:** the same distinctive word twice in a page; chapters that open the same way.
 - **Hindi and Hinglish:** see plotloom-language for the language-specific list.
+
+## Targeted revision
+
+Revise from evidence, not from scratch:
+1. List the flagged passages: every lint `error` and `warning`, the `info` findings that cluster, and every passage the editor quoted for change. Skip the passages the editor marked to keep.
+2. Rewrite each flagged passage in place: the sentence or paragraph around the quote, nothing more. Keep plot facts, dialogue meaning, names and the order of events. Use `edit` with the quoted text, not a rewrite of the whole file.
+3. Do not touch unflagged sentences, even to polish them. The author's and the draft's good lines survive word for word.
+4. Run `prose_lint` again on the file and compare the score and the error count with the draft. Keep a rewritten passage only when the new score is at least as good and the editor's point is answered; otherwise restore that passage.
+5. Report what changed: the passages rewritten (quote before and after for the important ones), the score before and after, and any editor note you chose not to follow, with the reason.
 
 ## When the author edits by hand
 

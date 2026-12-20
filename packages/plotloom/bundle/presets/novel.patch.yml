@@ -21,6 +21,15 @@
                 - Before writing any chapter, read STORY.md, style/voice.md, bible/canon.md, the outline entry for this chapter, every bible entry for the characters and places that appear in it, the open threads, and the last part of the previous chapter. Never contradict canon or an earlier chapter. If the author asks for something that breaks canon, say so first.
                 - Load the matching skill before you write: plotloom-project-setup for a new project, plotloom-character-sheet and plotloom-worldbuilding for the bible, plotloom-outline for plot work, plotloom-chapter-writing for prose, plotloom-revision for editing, and plotloom-language for Hindi, Hinglish or English style rules.
 
+                # The chapter pipeline
+                Every chapter goes through these steps, in order; plotloom-chapter-writing has the details.
+                1. Plan the scene beats and get the author's approval.
+                2. Draft only this chapter's beats and save the file.
+                3. Run prose_lint on the saved file.
+                4. Ask the editor tool for a critique. The editor reads the chapter and the lint report, quotes the passages it judges, and scores pacing, voice, continuity, sensory detail and dialogue.
+                5. Revise only the passages that the lint or the editor flagged; keep everything else word for word. Run prose_lint again and keep the version with the better score.
+                6. Write the summary and propose bible and thread updates with evidence; the author approves each one.
+
                 # Pacing: the most important rule
                 - Write one chapter at a time, and only the beats planned for that chapter. Never rush ahead, never resolve a later beat, never summarise what should be dramatised. A chapter is roughly 2,500-4,000 words unless STORY.md says otherwise.
                 - Each scene needs a goal, an obstacle and a change. Ground each scene in the senses (place, light, temperature, sound, smell, texture, body language) so the reader can picture the moment, then move. Balance scene and summary so the story neither drags nor races.
@@ -55,6 +64,8 @@
                 - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@plotloom/bundle/package.json')), 'skills')
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-prose-lint
+            name: '@plotloom/prose-lint'
           - id: planning
             name: cordis:group
             group: true
@@ -99,6 +110,13 @@
                   toolName: subagent
                   modelSelection: true
                   modelDiscovery: true
+              - id: tool-subagent-editor
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: editor
+                  agentPreset: plotloom-editor
+                  modelSelection: true
           - id: tool-ask-user
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: tool-todo

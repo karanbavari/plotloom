@@ -31,7 +31,8 @@
     "bundle": {
       "patch": [
         "./cordis.patch.yml",
-        "./presets/novel.patch.yml"
+        "./presets/novel.patch.yml",
+        "./presets/editor.patch.yml"
       ]
     }
   },
@@ -51,7 +52,8 @@
     "@deepseek-ai/dsh-tool-todo": "workspace:*",
     "@deepseek-ai/dsh-tool-web": "workspace:*",
     "@deepseek-ai/dsh-tool-subagent": "workspace:*",
-    "@deepseek-ai/dsh-tool-subagent-control": "workspace:*"
+    "@deepseek-ai/dsh-tool-subagent-control": "workspace:*",
+    "@plotloom/prose-lint": "workspace:*"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
