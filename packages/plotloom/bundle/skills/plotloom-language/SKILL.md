@@ -11,7 +11,7 @@ description: Use when writing or revising in Hindi, Hinglish or English, when ST
 - Choose the register on purpose and keep it: simple spoken Hindi (बोलचाल), literary Hindi with more Sanskrit-origin words (शुद्ध / साहित्यिक), or Hindustani with Urdu words (ज़िंदगी, ख़्वाब, इश्क़). Note the choice in style/voice.md.
 - Use nukta correctly when the register uses Urdu words (ज़, फ़, क़, ख़, ग़).
 - Prefer verbs and concrete images over abstract nouns: "उसकी उँगलियाँ काँप रही थीं" over "उसके अंदर डर की भावना थी".
-- Avoid the machine tells of Hindi: "एक अजीब सी अनुभूति", "मानो समय थम गया हो", "दिल की गहराइयों से", "एक नई सुबह की शुरुआत", "रहस्यमयी मुस्कान", a stack of "और ... और ... और", and English idioms translated literally ("बर्फ़ तोड़ना" for "break the ice").
+- Avoid the machine tells of Hindi: "एक अजीब सी अनुभूति", "मानो समय थम गया हो", "दिल की गहराइयों से", "एक नई सुबह की शुरुआत", "रहस्यमयी मुस्कान", a stack of "और ... और ... और", and English idioms translated literally ("बर्फ़ तोड़ना" for "break the ice"). `prose_lint` flags these and the other Hindi and Hinglish tells mechanically; run it on every chapter.
 - Dialogue uses the forms people really use: आप / तुम / तू by relationship, and regional colour (Rajasthani, Bhojpuri, Bambaiya, Haryanvi) only where the character's origin calls for it, used lightly and consistently.
 - Numbers, dates and units: write them the way the narration's register would (तीन बजे, सन् 1984).
 

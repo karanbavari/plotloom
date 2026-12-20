@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prose lint",
+    "description": "Flags machine-prose tells in English, Hindi and Hinglish chapters without calling a model."
+  }
+}
