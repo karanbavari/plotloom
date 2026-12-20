@@ -1,11 +1,11 @@
 {
-  "name": "DeepSeek Harness",
-  "short_name": "DSH",
+  "name": "Plotloom",
+  "short_name": "Plotloom",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#FBF8F3",
+  "theme_color": "#2E2A6B",
   "icons": [
     {
       "src": "icon-192.png",

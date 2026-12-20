@@ -10,16 +10,16 @@ export interface AuthenticationPageOptions {
 }
 
 const pageStyle = `
-:root{color-scheme:light dark;font-family:var(--dsw-font-family,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Helvetica,Arial,sans-serif);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:light-dark(#fafafa,#171717);color:light-dark(#222,#eee)}
+:root{color-scheme:light dark;font-family:var(--dsw-font-family,-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Helvetica,Arial,sans-serif);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:light-dark(#fbf8f3,#14110f);color:light-dark(#14110f,#f4efe6)}
 body{margin:0;min-height:100dvh}
 .page{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .card{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;min-width:0;width:100%;max-width:360px}
 .methods{display:grid;gap:24px}
-.card:not(:has(.methods)),.methods>*{box-sizing:border-box;min-width:0;padding:24px;border:.5px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:var(--dsw-radius-lg,12px);background:light-dark(#fff,#232324)}
+.card:not(:has(.methods)),.methods>*{box-sizing:border-box;min-width:0;padding:24px;border:.5px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:var(--dsw-radius-lg,12px);background:light-dark(#fffdf9,#1e1a17)}
 .card[hidden],.pending[hidden]{display:none}
-body[data-qr-pending]{background:light-dark(#fff,#171717)}
+body[data-qr-pending]{background:light-dark(#fbf8f3,#14110f)}
 .pending{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.wordmark{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.08em;color:light-dark(#0f1115,#f9fafb)}
+.page:has(.plotloom-brand){flex-direction:column}.plotloom-brand{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-family:Georgia,'Noto Serif Devanagari',serif;font-size:22px;font-weight:600;color:light-dark(#14110f,#f4efe6)}body[data-qr-pending] .plotloom-brand{display:none}.wordmark{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.08em;color:light-dark(#0f1115,#f9fafb)}
 .pending-status{font-size:12px;line-height:18px;color:light-dark(#81858c,#adb2b8)}
 .spinner{box-sizing:border-box;width:24px;height:24px;border:2px solid light-dark(rgb(0 0 0 / 10%),rgb(255 255 255 / 12%));border-top-color:light-dark(#0f1115,#f9fafb);border-radius:50%;corner-shape:round;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -41,11 +41,11 @@ input[aria-invalid='true']{border:1px solid light-dark(#ec1313,#f25a5a)}
 .notice[hidden]{display:none}
 .notice[data-state="error"]{color:light-dark(#a10c0c,#ffb3b3);border-color:light-dark(#f5b5b5,#8c3030);background:light-dark(#fff3f3,#381e1e)}
 .notice a{padding:0;font-size:13px}
-button{cursor:pointer;font-weight:500;color:light-dark(#fff,#222);background:light-dark(#222,#eee);border:0}
+button{cursor:pointer;font-weight:500;color:light-dark(#fbf8f3,#14110f);background:light-dark(#2e2a6b,#c9c4f7);border:0}
 button:disabled{cursor:wait;opacity:.6}
 a{color:inherit;text-underline-offset:3px;padding:8px 0;font-size:14px;line-height:1.5}
-button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-@media(hover:hover){button:not(:disabled):hover{background:light-dark(#3c3c3d,#d4d4d4)}}
+button:focus-visible,a:focus-visible{outline:2px solid #f2a93b;outline-offset:2px}
+@media(hover:hover){button:not(:disabled):hover{background:light-dark(#3b3685,#dcd8fa)}}
 @media(pointer:coarse){input{font-size:16px;line-height:24px}}
 `
 
@@ -55,7 +55,7 @@ function scriptJson(value: typeof loginLocales): string {
 
 function documentHtml(title: string, content: string, script: string, pairingEnabled = false): string {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>${title}</title><style>${pageStyle}</style></head><body><main class="page"><section id="auth-card" class="card" aria-labelledby="title">${content}</section><div id="qr-pending" class="pending" hidden><div class="wordmark">${loginLocales.en.productName}</div><div class="spinner" aria-hidden="true"></div><p id="pending-status" class="pending-status" role="status"></p></div></main><script>${script}</script>${pairingEnabled ? '<script defer src="./pairing/client.js"></script>' : ''}</body></html>`
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>${title}</title><style>${pageStyle}</style></head><body><main class="page"><div class="plotloom-brand"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2E2A6B"/><path d="M10 7H14V21L12 26L10 21Z" fill="#FBF8F3"/><path d="M12 20.4V24" stroke="#2E2A6B" stroke-width="1" stroke-linecap="round"/><circle cx="12" cy="19.6" r="0.9" fill="#2E2A6B"/><path d="M14 8.75H18.5A5.25 5.25 0 0 1 18.5 19.25H14" stroke="#FBF8F3" stroke-width="3.5"/><path d="M15.2 12.6H20.8M15.2 15.4H20.8" stroke="#F2A93B" stroke-width="1.5" stroke-linecap="round"/></svg><span>Plotloom</span></div><section id="auth-card" class="card" aria-labelledby="title">${content}</section><div id="qr-pending" class="pending" hidden><div class="wordmark">${loginLocales.en.productName}</div><div class="spinner" aria-hidden="true"></div><p id="pending-status" class="pending-status" role="status"></p></div></main><script>${script}</script>${pairingEnabled ? '<script defer src="./pairing/client.js"></script>' : ''}</body></html>`
 }
 
 /**

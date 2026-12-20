@@ -10,6 +10,8 @@ Plotloom is an AI writing studio for novels, manga and comics, screenplays and w
 - Remotes: `origin` = `karanbavari/plotloom` (private), `upstream` = DeepSeek Harness (push disabled).
 - Node `>=24.22.3` is required (`source ~/.nvm/nvm.sh && nvm use 24.24.0`).
 - UI work follows the owner's `omega-ui` skill (Omega UI v3 tokens, 60/30/10 colour rule) inside the DSH chat shell.
+- Brand: logo, Ink & Paper theme and fonts live in `packages/plotloom/ui-brand` ([README](packages/plotloom/ui-brand/README.md)). Upstream UI copy is rebranded only by `node scripts/plotloom/rebrand.ts`, which rewrites product names in the client packages Plotloom loads plus the login page and web shell files. After an upstream merge, take the upstream side of a conflicting locale file and rerun it; `node scripts/plotloom/rebrand.ts --check` must report 0 lines before a commit. Regenerate icons with `node scripts/plotloom/make-icons.ts`.
+- Developer features (Plugins page, Creator drafts, schedule, recommendations, message feedback, the upstream Feedback form) are disabled in `packages/plotloom/bundle/cordis.patch.yml`.
 
 <!-- BEGIN:local-dev-rules (updated 2026-12-11; replaces the old kesar2-devbox-rules block) -->
 ## Where to run things: locally, on this laptop (Kesar2 DEV is not used)

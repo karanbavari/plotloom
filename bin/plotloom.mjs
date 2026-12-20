@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { createRequire } from 'node:module'
+import { createInterface } from 'node:readline'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const MIN_NODE = [24, 22, 3]
@@ -51,7 +52,22 @@ const launch = existsSync(builtBin) && process.env.PLOTLOOM_FROM_SOURCE !== '1'
 const child = spawn(process.execPath, [...launch, '--profile', 'plotloom', ...args], {
   cwd: projectDir ?? process.cwd(),
   env,
-  stdio: 'inherit',
+  stdio: ['inherit', 'pipe', 'pipe'],
 })
+
+/** Upstream log prefixes shown to the writer under the Plotloom name. */
+const PREFIXES = [
+  [/^dsh web: (https?:\/\/\S+)/, 'Plotloom is running. Open $1'],
+  [/^dsh web:/, 'plotloom:'],
+  [/^dsh:/, 'plotloom:'],
+]
+function relay(stream, target) {
+  createInterface({ input: stream, crlfDelay: Infinity }).on('line', (line) => {
+    const rule = PREFIXES.find(([pattern]) => pattern.test(line))
+    target.write(`${rule === undefined ? line : line.replace(rule[0], rule[1])}\n`)
+  })
+}
+relay(child.stdout, process.stdout)
+relay(child.stderr, process.stderr)
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill(signal))
 child.on('exit', (code, signal) => process.exit(signal ? 1 : (code ?? 0)))

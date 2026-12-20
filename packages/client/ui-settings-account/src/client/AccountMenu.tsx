@@ -56,7 +56,7 @@ export function AccountMenu({
   const closeMenu = useCallback((): void => { setOpen(false) }, [])
   const selectMenuItem = useCallback((id: string): void => {
     if (id === 'settings') { setOpen(false); trigger.current?.focus(); openSettings() }
-    else if (id === 'contact') { setOpen(false); contactUs() }
+    else if (id === 'contact') { setOpen(false); contactUs?.() }
     else if (id === 'signin') beginSignIn()
     else void requestSignOut()
   }, [beginSignIn, contactUs, openSettings, requestSignOut])
@@ -81,7 +81,7 @@ export function AccountMenu({
       items={[
         { id: 'settings', label: t('settings'), icon: <IconSettingsOutlineRegular size={14} />,
           ...(settingsShortcut === undefined ? {} : { shortcut: settingsShortcut }) },
-        { id: 'contact', label: t('contactUs'), icon: <IconPaperPlaneOutlineRegular size={14} /> },
+        ...(contactUs === undefined ? [] : [{ id: 'contact', label: t('contactUs'), icon: <IconPaperPlaneOutlineRegular size={14} /> }]),
         ...(signedIn ? [{ id: 'signout', label: t('signOut'), icon: <LogoutIcon />, disabled: busy }]
           : [{ id: 'signin', label: t('signIn'), icon: <IconUserOutlineRegular size={14} /> }]),
       ]}

@@ -37,6 +37,66 @@
   config:
     default: novel
 
-# Upstream brand artwork (the home whale) is replaced by Plotloom branding.
+# Upstream brand artwork (the home whale) is replaced by Plotloom branding:
+# logo, wordmark, Ink & Paper theme tokens and fonts.
 - id: ui-brand-official
+  disabled: true
+
+- insert:
+    - id: ui-brand-plotloom
+      name: '@plotloom/ui-brand'
+
+# Developer features are hidden in Plotloom: plugin management, Creator mode,
+# automation tasks, plugin and page recommendations, plugin drafts. Remove a
+# block below to bring that feature back.
+- id: ui-plugin-manager
+  disabled: true
+
+- id: ui-connector-account
+  disabled: true
+
+- id: mcp-account
+  disabled: true
+
+- id: ui-cordis
+  disabled: true
+
+- id: entry-customization
+  disabled: true
+
+- id: schedule
+  disabled: true
+
+- id: ui-schedule
+  disabled: true
+
+- id: action-cards
+  disabled: true
+
+- id: client-ui-action-cards
+  disabled: true
+
+- id: creation-recommendations
+  disabled: true
+
+- id: client-ui-creation-recommendations
+  disabled: true
+
+- id: plugin-recommendations
+  disabled: true
+
+- id: client-ui-plugin-recommendations
+  disabled: true
+
+# The Feedback menu entry opens the upstream team's questionnaire with account
+# and device details; an empty URL removes the entry.
+- id: ui-settings-account
+  config:
+    contactFormUrl: ''
+
+# Message feedback reports to the upstream product; Plotloom sends none.
+- id: message-feedback
+  disabled: true
+
+- id: ui-message-feedback
   disabled: true

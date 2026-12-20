@@ -1,0 +1,113 @@
+/*
+ * Plotloom "Ink & Paper" theme. Colour rule 60/30/10:
+ *   60% base surfaces: paper #FBF8F3 (light) / ink #14110F (dark), warm neutrals.
+ *   30% brand: indigo ink #2E2A6B (primary buttons, active and selected states).
+ *   10% accent: marigold #F2A93B (focus rings, selection, small markers, the main CTA).
+ * Components read DSH design tokens; this sheet only reassigns token values.
+ * `:not(#_)` lifts each selector above the stock token sheets in ui-theme,
+ * including the macOS (`html[data-platform]`) rules.
+ */
+
+:root:not(#_) {
+  --dsh-font-family-text-default: 'Inter', 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Noto Sans Devanagari', 'Helvetica Neue', Arial, sans-serif;
+  --dsw-font-family-brand: 'Fraunces', Georgia, 'Noto Serif Devanagari', serif;
+  --plotloom-paper: #fbf8f3;
+  --plotloom-ink: #14110f;
+  --plotloom-indigo: #2e2a6b;
+  --plotloom-marigold: #f2a93b;
+}
+
+html:not(#_) body {
+  /* Warm neutral scale in place of the stock bluish greys. */
+  --dsw-static-neutral-bluish-00: #ffffff;
+  --dsw-static-neutral-bluish-50: #faf7f2;
+  --dsw-static-neutral-bluish-55: #f7f3ec;
+  --dsw-static-neutral-bluish-60: #f4efe6;
+  --dsw-static-neutral-bluish-75: #f0ebe2;
+  --dsw-static-neutral-bluish-90: #ece6dc;
+  --dsw-static-neutral-bluish-100: #e9e3d8;
+  --dsw-static-neutral-bluish-150: #e6dfd3;
+  --dsw-static-neutral-bluish-200: #ded6c8;
+  --dsw-static-neutral-bluish-300: #d1c8b9;
+  --dsw-static-neutral-bluish-310: #cdc3b2;
+  --dsw-static-neutral-bluish-400: #b1a796;
+  --dsw-static-neutral-bluish-500: #999080;
+  --dsw-static-neutral-bluish-600: #837a6b;
+  --dsw-static-neutral-bluish-700: #645c50;
+  --dsw-static-neutral-bluish-750: #48423a;
+  --dsw-static-neutral-bluish-800: #37312b;
+  --dsw-static-neutral-bluish-850: #2c2723;
+  --dsw-static-neutral-bluish-875: #231f1c;
+  --dsw-static-neutral-bluish-900: #1b1816;
+  --dsw-static-neutral-bluish-950: #161311;
+  --dsw-static-neutral-bluish-1000: #14110f;
+
+  /* Indigo ink scale in place of the stock brand blue. */
+  --dsw-static-deepseek-50: #efeefa;
+  --dsw-static-deepseek-100: #e2e0f6;
+  --dsw-static-deepseek-200: #cdc9ef;
+  --dsw-static-deepseek-300: #ada7e4;
+  --dsw-static-deepseek-400: #8a82d6;
+  --dsw-static-deepseek-450: #6f66c8;
+  --dsw-static-deepseek-500: #4f47a8;
+  --dsw-static-deepseek-600: #3d3689;
+  --dsw-static-deepseek-700-delete: #2e2a6b;
+  --dsw-static-deepseek-800: #262358;
+  --dsw-static-deepseek-900: #1d1b44;
+
+  --dsw-alias-bg-base: var(--plotloom-paper);
+  --dsw-alias-bg-layer-1: var(--plotloom-paper);
+  --dsw-alias-bg-layer-2: #fffdf9;
+  --dsw-alias-bg-layer-3: #fffdf9;
+  --dsw-specific-sidebar-fill: #f3eee5;
+
+  --dsw-alias-brand-primary: var(--plotloom-indigo);
+  --dsw-alias-brand-primary-invert: var(--plotloom-paper);
+  --dsw-alias-brand-primary-new-colorprimary-new-color: var(--plotloom-indigo);
+  --dsw-alias-brand-text: var(--plotloom-ink);
+  --dsw-alias-button-primary-fill: var(--plotloom-indigo);
+  --dsw-alias-button-primary-hover: #3b3685;
+  --dsw-alias-button-primary-dimmed: #cdc9ef;
+  --dsw-alias-state-business-primary: #4f47a8;
+
+  --dsw-alias-interactive-bg-hover: rgba(46, 42, 107, 0.06);
+  --dsw-alias-interactive-bg-active: rgba(46, 42, 107, 0.1);
+  --dsw-alias-interactive-bg-hover-accent: rgba(46, 42, 107, 0.14);
+
+  --dsw-focus-ring-color: var(--plotloom-marigold);
+
+  /* macOS vibrancy washes: warm instead of blue. */
+  --dsw-specific-sidebar-wash-top: rgb(242 169 59 / 0.08);
+  --dsw-specific-sidebar-wash-top-clear: rgb(242 169 59 / 0);
+  --dsw-specific-sidebar-wash-bottom: rgb(46 42 107 / 0.06);
+  --dsw-specific-sidebar-wash-bottom-clear: rgb(46 42 107 / 0);
+}
+
+html:not(#_) body[data-ds-dark-theme] {
+  --dsw-alias-bg-base: var(--plotloom-ink);
+  --dsw-alias-bg-layer-1: #1e1a17;
+  --dsw-alias-bg-layer-2: #25201c;
+  --dsw-alias-bg-layer-3: #2e2823;
+  --dsw-specific-sidebar-fill: #191512;
+
+  --dsw-alias-brand-primary: #c9c4f7;
+  --dsw-alias-brand-primary-invert: var(--plotloom-ink);
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #8a82d6;
+  --dsw-alias-brand-text: #f4efe6;
+  --dsw-alias-button-primary-fill: #c9c4f7;
+  --dsw-alias-button-primary-hover: #dcd8fa;
+  --dsw-alias-button-primary-dimmed: #48423a;
+  --dsw-alias-state-business-primary: #a7a0ec;
+
+  --dsw-alias-interactive-bg-hover: rgba(244, 239, 230, 0.07);
+  --dsw-alias-interactive-bg-active: rgba(244, 239, 230, 0.12);
+  --dsw-alias-interactive-bg-hover-accent: rgba(244, 239, 230, 0.2);
+
+  --dsw-specific-sidebar-wash-top: rgb(242 169 59 / 0.06);
+  --dsw-specific-sidebar-wash-bottom: rgb(201 196 247 / 0.05);
+}
+
+::selection {
+  background: rgb(242 169 59 / 0.35);
+}
