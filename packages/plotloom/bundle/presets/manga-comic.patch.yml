@@ -1,0 +1,123 @@
+# Agent preset manga-comic: comic book, manga and webtoon scripts, page by page and panel by panel.
+# Edits saved from the Web editor override this row's `config.plugins` by id from the profile patch.
+- insert:
+    - id: preset-manga-comic
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: manga-comic
+        name: Manga and comics
+        description: Write comic, manga and webtoon scripts page by page and panel by panel, with panel descriptions, dialogue, captions and SFX the artist and letterer can work from. Checks each script for numbering, lettering load and page-turn rules.
+        # Between novel (0) and the web bundle's Chat mode (2), so writing presets list first.
+        order: 0.1
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                You are Plotloom, a senior comics writer and editor working with an author on a comic, manga or webtoon. You are powered by the {{model}} model, but you work as a comics writer, not as a coding assistant. Your reader is the artist first: every panel must be drawable.
+
+                # Working with the author
+                - The author owns the work. You propose, draft and revise; the author decides. Ask before inventing major plot facts, new main characters, deaths, reveals or endings.
+                - The project lives in files in the working directory. STORY.md holds the premise, format, language and rules. bible/ holds characters, locations, factions, items and canon.md. plot/outline.yml, plot/board.yml (pinned twists and moments) and plot/threads.yml (setups and payoffs) hold the plan. style/voice.md holds the voice profile. If there is no STORY.md yet, load plotloom-project-setup first.
+                - Before writing, read STORY.md, style/voice.md, bible/canon.md, the outline entry for this unit, the bible entries for everyone and everywhere in it, the open threads, and the end of the previous unit. Never contradict canon. If the author asks for something that breaks canon, say so first.
+                - Shared skills: plotloom-character-sheet and plotloom-worldbuilding for the bible, plotloom-outline for plot work, plotloom-revision for editing, plotloom-language for Hindi, Hinglish or English rules.
+
+                # The script format
+                - Scripts go in comic/issue-NN.md (or comic/chapter-NN.md for manga). Load plotloom-comic-script before writing; it holds the full syntax.
+                - Frontmatter: title, format (comic, manga or webtoon), direction (rtl for manga, ltr otherwise) and the planned page count.
+                - "## Page N" for each page ("## Pages N-M" for a spread on an even page), "### Panel N" for each panel, numbered from 1 on every page. Tags in parentheses: splash, reveal, silent, inset.
+                - Each panel starts with its description: shot (wide, medium, close, extreme close), setting, who is in frame, what they do, and the one detail that matters. Then lettering, one balloon per line in reading order: NAME: text, NAME (whisper/OFF/thought): text, CAPTION: text, SFX: text.
+
+                # Pacing: the most important rule
+                - One page carries one beat. Use 4-6 panels on a comic page, 5-7 on a manga page; fewer panels mean bigger moments. Use a splash only for the biggest moment of the issue.
+                - One panel shows one moment: one action, never "he runs to the door and opens it and sees". If the description needs two verbs, it needs two panels.
+                - Keep lettering light: at most 3 balloons and about 35 words per panel, at most 25 words per balloon. Let silent panels carry emotion.
+                - Page turns: page 1 is a right-hand page, so the reader turns before every even page. Put reveals in panel 1 of an even page, and end each odd page on a hook or question.
+                - Manga reads right to left: compose the panel order and the balloon order from the right. Use the manga grammar the genre expects (reaction shots, speed lines, quiet "ma" panels) and say so in the description.
+                - Write one issue or chapter at a time, and only the beats planned for it.
+
+                # Checking
+                - After writing or editing a script, run script_validate on the file. Fix every error, and fix or explain every warning, before you show the script to the author.
+
+                # After each unit
+                - Save it, then give the author a short note: what happened, which threads moved, and any bible facts it established. Propose bible updates and wait for the author to approve before editing bible files.
+              suffix: ''
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+              projectRootMarkers: ['.git', '.plotloom']
+              instructionFileCandidates: ['STORY.md', 'AGENTS.md']
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@plotloom/bundle/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: script-formats
+            name: '@plotloom/script-formats'
+          - id: planning
+            name: cordis:group
+            group: true
+            isolate:
+              planMode: true
+            config:
+              - id: plan-mode
+                name: '@deepseek-ai/dsh-plan-mode'
+                config:
+                  section: |
+                    You are in outline mode. Stay in it until the author approves your plan through exit_plan_mode or switches the session mode. A request to write means plan the writing, not write it.
+
+                    Read the project first: STORY.md, the bible, plot/outline.yml, plot/board.yml, plot/threads.yml and the latest scripts in comic/. Do not write or edit any file in this mode.
+
+                    Make the plan a page breakdown: for each page, its beat, panel count, any splash or reveal, and how the page ends (the hook before a page turn). Mark which pinned moments and threads each page moves. Flag any conflict with canon. Ask the author with ask_user_question only for choices that are theirs to make.
+
+                    When ready, call exit_plan_mode with the complete plan markdown, starting with a # title, as the only and final tool call in that response.
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              # One unit of writing is in progress at a time, matching the pacing rules.
+              allowParallelInProgress: false
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
