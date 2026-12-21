@@ -1,0 +1,14 @@
+# Ideas pinned to the chapter where they must land.
+pins:
+  - id: twist-padlock
+    kind: twist
+    note: Key 47 opens Saroj Dadi's padlock, not a door. She has hidden the 2011 files in her stall.
+    target: ch-018
+  - id: hook-clock
+    kind: opening-hook
+    note: The stopped clock is the first image and the last.
+    target: ch-001
+  - id: climax-snow
+    kind: climax
+    note: The first snowfall closes the roads while Meera confronts the real killer at the tower.
+    target: ch-023

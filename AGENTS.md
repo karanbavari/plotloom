@@ -7,46 +7,17 @@ Plotloom is an AI writing studio for novels, manga and comics, screenplays and w
 - Run it: `pnpm plotloom [project-folder]` (or `node bin/plotloom.mjs`). It boots the `plotloom` profile (`@deepseek-ai/dsh-base` + `@deepseek-ai/dsh-web-app` + `@plotloom/bundle`) with `DSH_HOME=~/.plotloom` on port 4270.
 - Plotloom code lives in `packages/plotloom/*` (`@plotloom/*` packages) and `bin/plotloom.mjs`. Keep upstream files untouched where possible, so upstream merges stay cheap; the only upstream edits are wiring (`tsconfig.base.json`, `tsconfig.host.json`, `apps/cli/package.json`, `packages/util/official-bundles/src/bundles.ts`, root `package.json` script).
 - Writing presets: `packages/plotloom/bundle/presets/*.patch.yml`. Craft skills: `packages/plotloom/bundle/skills/*/SKILL.md`.
-- Remotes: `origin` = `karanbavari/plotloom` (private), `upstream` = DeepSeek Harness (push disabled).
-- Node `>=24.22.3` is required (`source ~/.nvm/nvm.sh && nvm use 24.24.0`).
-- UI work follows the owner's `omega-ui` skill (Omega UI v3 tokens, 60/30/10 colour rule) inside the DSH chat shell.
+- Remotes: `origin` = `karanbavari/plotloom` (public, MIT), `upstream` = DeepSeek Harness (push disabled).
+- Node `>=24.22.3` is required.
+- UI work keeps the DSH chat shell and follows the Ink & Paper 60/30/10 colour rule in [packages/plotloom/ui-brand](packages/plotloom/ui-brand/README.md).
 - Brand: logo, Ink & Paper theme and fonts live in `packages/plotloom/ui-brand` ([README](packages/plotloom/ui-brand/README.md)). Upstream UI copy is rebranded only by `node scripts/plotloom/rebrand.ts`, which rewrites product names in the client packages Plotloom loads plus the login page and web shell files. After an upstream merge, take the upstream side of a conflicting locale file and rerun it; `node scripts/plotloom/rebrand.ts --check` must report 0 lines before a commit. Regenerate icons with `node scripts/plotloom/make-icons.ts`.
 - Developer features (Plugins page, Creator drafts, schedule, recommendations, message feedback, the upstream Feedback form) are disabled in `packages/plotloom/bundle/cordis.patch.yml`.
 
-<!-- BEGIN:local-dev-rules (updated 2026-12-11; replaces the old kesar2-devbox-rules block) -->
-## Where to run things: locally, on this laptop (Kesar2 DEV is not used)
+## Local development
 
-The owner's machine is a powerful workstation laptop: **Lenovo ThinkPad T14 Gen 2**
-(hostname `karan-solanki-ThinkPad-T14-Gen-2a`), AMD **Ryzen 7 PRO 5850U, 8 cores / 16 threads**,
-**32 GB DDR4 RAM**, **250 GB (256 GB NVMe) SSD**. It is a business-class, military-grade (MIL-STD) machine
-and runs every project locally without trouble.
-
-**All code writing, installs, builds, tests, dev servers and databases for this project run
-here, on the laptop.** The project is at `~/Downloads/Plotloom`.
-- **Do not use Kesar2's DEV partition.** Do not `ssh kesar2` to edit, install, build, test or run
-  dev servers, and do not use `devbox-tunnel`, `devbox-capacity` or `--cgroup-parent=user-1001.slice`.
-  The old "heavy work runs on Kesar2" rule is retired.
-- The old laptop (Lenovo IdeaPad G50-80, 2-core i3, 15 GB RAM) is gone. Ignore any older note that
-  says the laptop is weak, crashes under load, or is only an old backup copy.
-- Kesar2's **LIVE** partition (Coolify) is production only. Touch it only for a production deploy
-  or check that the owner asks for. Production deploys go only through Coolify.
-- This laptop copy is the working copy. If it looks behind GitHub, pull first. If some work exists
-  only on Kesar2, ask the owner before copying it over.
-- Ports for this project: **4270-4279** (web = 4270, Vite/HMR = 4271, API/workers = 4272+).
-  Bind to `127.0.0.1`, never `0.0.0.0`. The owner opens `http://localhost:4270` directly (no tunnel).
-  Always tell the owner which port to open.
-- Size parallel jobs for 8 cores / 16 threads, and leave some headroom for the desktop
-  (for example `-j8`, `--max-workers=8`, Gradle `org.gradle.workers.max=8`).
-- Shared dev services run on this laptop from `~/devdb/devstack` (docker compose, localhost only):
-  MySQL 8.4 `127.0.0.1:3307`, Postgres 17 `127.0.0.1:5433`, Redis `127.0.0.1:6380`,
-  Mailpit (SMTP `127.0.0.1:1025`, inbox `http://127.0.0.1:8025`). Docker needs `sudo` here.
-  Make this project its own database and never drop another project's database.
-- Run long processes (dev servers, watchers, queue workers) in tmux sessions named `plotloom-<role>`,
-  for example `plotloom-web`. To see what is running: `tmux ls`.
-- Browser tests (Playwright), desktop app builds and APK builds run here on the laptop.
-- Git: commit and push from this laptop. If `git push` asks for a login, stop and ask the owner;
-  don't paste a token anywhere.
-<!-- END:local-dev-rules -->
+- Ports 4270-4279 are reserved for Plotloom (web = 4270, Vite/HMR = 4271, API/workers = 4272+). Bind to `127.0.0.1`, never `0.0.0.0`.
+- Run long processes (dev servers, watchers) in tmux sessions named `plotloom-<role>`, for example `plotloom-web`.
+- Owner-specific machine notes live in the git-ignored `CLAUDE.local.md`.
 
 ## Upstream DeepSeek Harness rules
 

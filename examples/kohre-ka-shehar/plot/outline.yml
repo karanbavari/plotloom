@@ -1,0 +1,36 @@
+# Act and chapter plan. Status: planned, drafted or final.
+acts:
+  - id: act-1
+    title: The fog arrives
+    chapters:
+      - id: ch-001
+        title: Ghanta ghar ke neeche
+        pov: Meera Rawat
+        setting: Old Clock Tower, dawn
+        beats:
+          - Arjun calls the station; Meera walks up through the fog.
+          - The body lies against the locked service door; no footprints in the frost.
+          - Meera finds the brass key in the coat and hides it from the senior inspector.
+        threads: [key-47]
+        target_words: 2500
+        status: drafted
+      - id: ch-002
+        title: Saroj Dadi ki chai
+        pov: Meera Rawat
+        setting: tea stall below the tower
+        beats:
+          - Saroj Dadi says she heard the clock strike, which is impossible.
+          - Meera notices the old brass padlock on the stall.
+        threads: [clock-strike]
+        target_words: 2500
+        status: planned
+      - id: ch-003
+        title: Record room, 2011
+        pov: Meera Rawat
+        setting: Shimla Municipal Office
+        beats:
+          - The register of keys has a torn page where number 47 should be.
+          - Arjun's name appears on a 2011 visitor slip.
+        threads: [key-47, arjun-2011]
+        target_words: 2500
+        status: planned

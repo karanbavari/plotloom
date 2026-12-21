@@ -1,0 +1,14 @@
+# Foreshadowing: every setup needs a payoff.
+threads:
+  - id: key-47
+    setup: The brass key stamped 47 (ch-001)
+    payoff: It opens Saroj Dadi's padlock (ch-018)
+    status: open
+  - id: clock-strike
+    setup: Saroj Dadi hears a clock that cannot strike (ch-002)
+    payoff: A recording played from the tower to fix the time of death (ch-016)
+    status: open
+  - id: arjun-2011
+    setup: Arjun avoids talking about 2011 (ch-001)
+    payoff: He reported on the record-room flood and was paid to drop the story (ch-012)
+    status: open

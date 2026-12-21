@@ -5,11 +5,11 @@ Frontier models (Opus, GPT, DeepSeek V4…) are excellent at coding but weak at 
 
 **Plotloom** is a web writing studio, launched with one command (`plotloom`), that opens a ChatGPT-style UI in the browser. It is built on **DeepSeek Harness** (MIT, github.com/deepseek-ai/deepseek-harness, npm `@deepseek-ai/dsh`, latest `0.3.0-rc.4`, tag `dsh-v0.3.0-rc.4`) and modified so that its context engine, presets, skills and compaction serve fiction instead of code. Users bring their own model: in Settings → Providers they enter an endpoint URL, an API key and the protocol, then fetch models.
 
-Scope (owner's answers): every format in v1 (novel, manga/comic, screenplay/web series, audiobook, poetry/shayari, articles/titles), in **Hindi, English and Hinglish** from day one. Folder: `~/Downloads/Plotloom`. No app called "Plotloom" was found on the web.
+Scope (owner's answers): every format in v1 (novel, manga/comic, screenplay/web series, audiobook, poetry/shayari, articles/titles), in **Hindi, English and Hinglish** from day one. No app called "Plotloom" was found on the web.
 
 ### Research findings that shape the design
-- **Base:** fork upstream **0.3.0-rc.4**, not `~/Projects/omega-harness` (Sandbox 3.0). Sandbox's base is `dsh-v0.1.1-rc.2`, it turns off the provider UI (`ui-settings-models`), and it is tied to the Omega login. Upstream rc.5+ already has `ui-chat` (Lexical composer), right-sidebar tabs (`ui-sidebar-right`, `ui-dockkit`, `ui-sidebar-documentpreview`) and a provider settings UI (`packages/client/ui-settings-models`: custom endpoint, write-only key, "Fetch available models").
-- **Reuse from omega-harness (copy the pattern, not the branch):** the launcher in `apps/sandbox/src/sandbox.ts` (spawns `--profile web --patch <overlay>` with `DSH_SHIPPED_PRESET_ROOT`), and the tool-free Chat preset `config/omega/agent-presets/chat/agent.cordis.yml`.
+- **Base:** fork upstream **0.3.0-rc.4**, not an older private DSH-based sandbox, whose base is `dsh-v0.1.1-rc.2` and which turns off the provider UI (`ui-settings-models`). Upstream rc.5+ already has `ui-chat` (Lexical composer), right-sidebar tabs (`ui-sidebar-right`, `ui-dockkit`, `ui-sidebar-documentpreview`) and a provider settings UI (`packages/client/ui-settings-models`: custom endpoint, write-only key, "Fetch available models").
+- **Reuse the sandbox pattern, not its branch:** a launcher that spawns `--profile web --patch <overlay>` with `DSH_SHIPPED_PRESET_ROOT`, and a tool-free Chat preset.
 - **DSH extension points:** presets are folders holding `agent.cordis.yml` and `preset.yml` (`apps/cli/config/agent-presets/*`). The persona row is `@deepseek-ai/dsh-persona`. Skills come from a `skill-filesystem` row with `customSkillDirs`. Project instructions come from `packages/context/agent-instructions`. Key-value storage is `packages/storage/storage-domain`. UI plugins register with `ctx.slots.register` into `shell.page`, `sidebar.*` and the right-sidebar tabs. Docs: `docs/cookbook/adding-a-tool.md`, `extension-cookbook.md`, `adding-a-settings-card.md`, `adding-a-conversation-node.md`, `adding-a-remote-api.md`, `docs/capability-seams.md`.
 - **Ideas we borrow** (code only where the license allows; AGPL or unlicensed projects are ideas only):
   - NovWr (MIT): after each chapter, propose bible updates with evidence; the author approves each one.
@@ -24,13 +24,13 @@ Scope (owner's answers): every format in v1 (novel, manga/comic, screenplay/web 
 ## Approach
 
 ### 0. Repo setup
-- `git clone https://github.com/deepseek-ai/deepseek-harness ~/Downloads/Plotloom`, then check out tag `dsh-v0.3.0-rc.4` onto branch `main`. Remote `upstream` (push disabled) plus a new **private** GitHub repo `karanbavari/plotloom` as `origin`.
+- `git clone https://github.com/deepseek-ai/deepseek-harness Plotloom`, then check out tag `dsh-v0.3.0-rc.4` onto branch `main`. Remote `upstream` (push disabled) plus the GitHub repo `karanbavari/plotloom` as `origin`.
 - Keep the MIT LICENSE and THIRD_PARTY_NOTICES. Add attribution in the README ("based on DeepSeek Harness"). Use no DeepSeek marks, following upstream BRAND_GUIDELINES.md.
-- Add `AGENTS.md`/`CLAUDE.md` with the `local-dev-rules` block. Get the port from DevVault (`vault_get_port`, then `vault_record_port`) instead of 3080, and keep `.claude/launch.json` in sync.
+- Add `AGENTS.md`/`CLAUDE.md` with the local development rules, and serve on port 4270 instead of 3080.
 - Internal `@deepseek-ai/dsh-*` package names stay as they are, which keeps upstream merges cheap. All Plotloom code lives in new folders: `apps/plotloom`, `config/plotloom`, `packages/plotloom/*`.
 
 ### 1. Product shell: `apps/plotloom` + `config/plotloom/cordis.patch.yml`
-- The launcher `plotloom [project-dir]` follows the sandbox.ts pattern. It starts the web profile with the Plotloom overlay, uses `~/.plotloom` as its home, and opens the browser.
+- The launcher `plotloom [project-dir]` follows the sandbox launcher pattern. It starts the web profile with the Plotloom overlay, uses `~/.plotloom` as its home, and opens the browser.
 - The overlay:
   - keeps `ui-settings-models` enabled, so users bring their own provider;
   - sets the default preset to `novel`;
@@ -97,7 +97,7 @@ It is implemented as a DSH workflow or skill set, and the chat shows each step a
 - Each preset has a language skill: Hindi (Devanagari), English and Hinglish dialogue rules.
 
 ### 7. UI (React client plugins in `packages/plotloom/ui-*`)
-- **Keep DSH's chat shell,** as the owner asked. Restyle it with Omega UI v3 tokens and the 60/30/10 colour rule through `ui-theme`, following the `omega-ui` skill. The new panels follow Omega UI component patterns.
+- **Keep DSH's chat shell,** as the owner asked. Restyle it with Plotloom design tokens and the 60/30/10 colour rule through `ui-theme`. The new panels follow the same component patterns.
 - **Left sidebar:** Projects (new project wizard: format, language, genre, premise) → Story Bible (Characters, Locations, Factions, Items, Canon) → Plot Board → Chapters.
 - **Character sheet:** a form with every field from section 2 plus a portrait and relationship links.
 - **Plot Board:** a corkboard of pinned twist/turning-point/climax cards that can be dragged onto chapters. Next to it, the outline tree and the foreshadow ledger, with overdue items flagged.
@@ -119,11 +119,11 @@ It is implemented as a DSH workflow or skill set, and the chat shows each step a
 4. M3: context engine, plot board, outline, foreshadow ledger.
 5. M4: chapter pipeline (plan, pacing guard, draft, slop lint, editor, revision, summary).
 6. M5: manga-comic, screenplay, audiobook, poetry and articles presets, with renderers and exports.
-7. M6: Omega UI theming polish, npm packaging, README/docs.
+7. M6: theming polish, npm packaging, README/docs.
 
 ## Verification
 - `pnpm install && pnpm build && pnpm test` (upstream vitest suites plus new unit tests: bible parsing, context packet budget and trigger rules, the slop-lint rules with EN/HI/Hinglish fixtures, the Fountain and comic parsers).
-- Start `plotloom` on the DevVault port and test in the built-in browser:
+- Start `plotloom` on port 4270 and test in the built-in browser:
   - The owner adds a provider: endpoint, key and protocol, typed in the UI by the owner, because Claude does not enter real keys. Fetch models works.
   - Create a Hindi novel project and add 3 characters, 2 locations and 2 pinned twists. Write chapters 1–3 and check that:
     - chapter 2/3 keep character facts and canon (`canon_check` passes);
